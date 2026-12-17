@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cr05c7ln5apok"]
+
+[ext_resource type="Script" uid="uid://qw7p7yuxom1j" path="res://icicles.gd" id="1_2retr"]
+[ext_resource type="Texture2D" uid="uid://bdwfoobh68c4w" path="res://bottom.png" id="2_2retr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sgb2t"]
+radius = 24.0
+height = 400.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bkk38"]
+load_path = "res://.godot/imported/pixil-frame-0 (4).png-bba574f4ee8b3d6f35413ea708a3e78b.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sebrp"]
+size = Vector2(10, 220)
+
+[node name="Node2D" type="Node2D" unique_id=1545329062]
+script = ExtResource("1_2retr")
+
+[node name="top icicle" type="StaticBody2D" parent="." unique_id=1013568876]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="top icicle" unique_id=730387165]
+position = Vector2(-54.430794, -97.522766)
+rotation = 3.1415927
+scale = Vector2(1.9164212, 4.4899335)
+texture = ExtResource("2_2retr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top icicle" unique_id=1808878647]
+shape = SubResource("CapsuleShape2D_sgb2t")
+
+[node name="bottom icicle" type="StaticBody2D" parent="." unique_id=1340332931]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="bottom icicle" unique_id=894269577]
+position = Vector2(49, 49.99997)
+scale = Vector2(1.9000003, 3.8799996)
+texture = SubResource("CompressedTexture2D_bkk38")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom icicle" unique_id=130952716]
+shape = SubResource("CapsuleShape2D_sgb2t")
+
+[node name="scorezone" type="Area2D" parent="." unique_id=1390112014]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scorezone" unique_id=963232298]
+shape = SubResource("RectangleShape2D_sebrp")
+
+[connection signal="body_entered" from="scorezone" to="." method="_on_scorezone_body_entered"]
